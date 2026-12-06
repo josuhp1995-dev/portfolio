@@ -1,6 +1,6 @@
-/* ==========================================================================
-   VARIABLES Y ESTILOS BASE
-   ========================================================================== */
+
+   /* VARIABLES Y ESTILOS BASE */
+   /* ========================================================================== */ 
 :root {
   --bg-primary: #0f172a;
   --bg-secondary: #1e293b;
@@ -72,6 +72,7 @@ nav {
   font-weight: 700;
   color: var(--accent);
   letter-spacing: -0.5px;
+  white-space: nowrap;
 }
 
 .nav-links {
@@ -237,7 +238,7 @@ section {
    ========================================================================== */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
 }
 
@@ -286,7 +287,7 @@ section {
    ========================================================================== */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 1.5rem;
 }
 
@@ -487,7 +488,8 @@ footer {
   .hero {
     flex-direction: column-reverse;
     text-align: center;
-    padding-top: 110px;
+    padding-top: 130px;
+    gap: 2rem;
   }
 
   .hero-tagline {
@@ -498,12 +500,65 @@ footer {
     justify-content: center;
   }
 
+  /* Cabecera: logo arriba, menú debajo y con scroll si no cabe */
+  header {
+    position: fixed;
+  }
+
+  nav {
+    flex-direction: column;
+    justify-content: center;
+    height: auto;
+    padding: 0.6rem 0;
+    gap: 0.3rem;
+  }
+
+  .logo {
+    font-size: 1.05rem;
+  }
+
   .nav-links {
-    gap: 1rem;
+    gap: 0.75rem;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
   }
 
   .profile-img {
     width: 170px;
     height: 170px;
+  }
+
+  section {
+    padding: 50px 0;
+  }
+
+  .about-card,
+  .project-card {
+    padding: 1.3rem;
+  }
+
+  /* El título al anclar no queda tapado por la cabecera */
+  section[id] {
+    scroll-margin-top: 90px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .btn {
+    padding: 0.7rem 1.1rem;
   }
 }
